@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Météo{% endblock %}
+
+{% block body %}
+
+    <form method="get">
+        <input type="text" name="city" placeholder="Entrez une ville" value="{{ city }}">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    {% if error %}
+        <article>
+            <p>{{ error }}</p>
+        </article>
+    {% endif %}
+
+    {% if meteo %}
+        <article>
+            <h2>Météo à {{ city }}</h2>
+            <ul>
+                <li>Température : {{ meteo.temp }}°C</li>
+                <li>Météo : {{ meteo.label }}</li>
+                <li>Humidité : {{ meteo.humidity }}%</li>
+                <li>Précipitations : {{ meteo.precipitation }} mm</li>
+                <li>Vent : {{ meteo.wind }} km/h</li>
+                <li>Lever du soleil : {{ meteo.sunrise }}</li>
+                <li>Coucher du soleil : {{ meteo.sunset }}</li>               
+            </ul>
+        </article>
+    {% endif %}
+
+{% endblock %}
